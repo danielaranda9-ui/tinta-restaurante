@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TINTA Restaurante & Bar | Palermo</title>
+    <meta name="description" content="TINTA Restaurante & Bar en Palermo. La noche se prende igual. Martes a Domingos desde las 20hs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --gold: #B8956A; --gold-light: #D4B896; --gold-dark: #8B7355; --black: #0A0A0A; --black-light: #1A1A1A; --black-lighter: #2A2A2A; --white: #FFFFFF; --gray: #888888; --gray-light: #CCCCCC; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--black); color: var(--white); line-height: 1.6; overflow-x: hidden; }
+        .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1.2rem 2rem; background: rgba(10, 10, 10, 0.9); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(184, 149, 106, 0.1); transition: all 0.3s ease; }
+        .navbar.scrolled { padding: 0.8rem 2rem; background: rgba(10, 10, 10, 0.98); }
+        .navbar-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo-nav { height: 26px; width: auto; transition: transform 0.3s ease; filter: brightness(0) saturate(100%) invert(68%) sepia(32%) saturate(459%) hue-rotate(358deg) brightness(89%) contrast(86%); }
+        .logo-nav:hover { transform: scale(1.05); }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: var(--white); text-decoration: none; font-size: 0.8rem; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; transition: color 0.3s ease; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width 0.3s ease; }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 0.7rem 1.2rem; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-block; }
+        .nav-cta:hover { background: var(--gold); color: var(--black); }
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--gold); font-size: 1.5rem; cursor: pointer; padding: 0.5rem; }
+        .hero { height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .hero-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(rgba(10,10,10,0.5), rgba(10,10,10,0.7)), url('https://imgur.com/f5QfPex.jpg'); background-size: cover; background-position: center; }
+        .hero-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.8) 100%); }
+        .hero-content { position: relative; z-index: 2; text-align: center; padding: 2rem; max-width: 900px; margin-top: 60px; }
+        .hero-logo { width: 180px; height: 180px; margin: 0 auto 1.5rem; border-radius: 50%; overflow: hidden; border: 3px solid var(--gold); box-shadow: 0 0 60px rgba(184, 149, 106, 0.4); background: transparent; display: flex; align-items: center; justify-content: center; }
+        .hero-logo img { width: 100%; height: 100%; object-fit: contain; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 4rem); font-weight: 500; letter-spacing: 2px; margin-bottom: 1rem; color: var(--white); line-height: 1.2; }
+        .hero h1 span { color: var(--gold); font-style: italic; }
+        .hero-subtitle { font-family: 'Cinzel', serif; font-size: clamp(0.9rem, 2vw, 1.2rem); letter-spacing: 6px; color: var(--gold); margin-bottom: 1.5rem; text-transform: uppercase; }
+        .hero-text { font-size: 1rem; color: var(--gray-light); margin-bottom: 2.5rem; font-weight: 300; letter-spacing: 1px; line-height: 1.6; }
+        .hero-cta { display: inline-flex; align-items: center; gap: 0.8rem; background: var(--gold); color: var(--black); padding: 1rem 2rem; text-decoration: none; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; transition: all 0.3s ease; border: 2px solid var(--gold); }
+        .hero-cta:hover { background: transparent; color: var(--gold); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(184, 149, 106, 0.3); }
+        .scroll-indicator { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); color: var(--gold); font-size: 1.5rem; animation: bounce 2s infinite; cursor: pointer; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); } 40% { transform: translateX(-50%) translateY(-10px); } 60% { transform: translateX(-50%) translateY(-5px); } }
+        section { padding: 5rem 1.5rem; max-width: 1400px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-label { font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 0.8rem; display: block; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 500; color: var(--white); margin-bottom: 1rem; }
+        .section-divider { width: 60px; height: 1px; background: var(--gold); margin: 0 auto; }
+        .el-lugar { background: var(--black); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .gallery-item { position: relative; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; border-radius: 4px; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease, filter 0.3s ease; }
+        .gallery-item:hover img { transform: scale(1.1); filter: brightness(0.7); }
+        .gallery-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem 1rem 1rem; background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 100%); opacity: 0; transition: opacity 0.3s ease; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold); }
+        .gastronomia { background: var(--black-light); }
+        .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .menu-category { background: var(--black); border: 1px solid var(--black-lighter); padding: 1.5rem; transition: all 0.3s ease; border-radius: 4px; }
+        .menu-category:hover { border-color: var(--gold); transform: translateY(-5px); }
+        .menu-category-img { width: 100%; height: 180px; object-fit: cover; margin-bottom: 1.2rem; border-radius: 4px; filter: grayscale(30%); transition: filter 0.3s ease; }
+        .menu-category:hover .menu-category-img { filter: grayscale(0%); }
+        .menu-category h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold); margin-bottom: 0.8rem; }
+        .menu-category p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; }
+        .menu-items { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--black-lighter); }
+        .menu-item { display: flex; justify-content: space-between; margin-bottom: 0.6rem; font-size: 0.85rem; }
+        .menu-item-name { color: var(--white); }
+        .menu-item-price { color: var(--gold); font-weight: 500; }
+        .cocteleria { background: var(--black); }
+        .cocktails-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .cocktail-card { background: var(--black-light); border: 1px solid var(--black-lighter); overflow: hidden; transition: all 0.3s ease; border-radius: 4px; }
+        .cocktail-card:hover { border-color: var(--gold); transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .cocktail-img { width: 100%; height: 250px; object-fit: cover; transition: transform 0.5s ease; }
+        .cocktail-card:hover .cocktail-img { transform: scale(1.05); }
+        .cocktail-content { padding: 1.5rem; }
+        .cocktail-content h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold); margin-bottom: 0.5rem; }
+        .cocktail-content p { color: var(--gray); font-size: 0.85rem; margin-bottom: 0.8rem; line-height: 1.5; }
+        .cocktail-price { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--white); }
+        .experiencia { background: var(--black-light); }
+        .experience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .experience-card { position: relative; height: 350px; overflow: hidden; cursor: pointer; border-radius: 4px; }
+        .experience-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .experience-card:hover img { transform: scale(1.1); }
+        .experience-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.3) 50%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; transition: background 0.3s ease; }
+        .experience-card:hover .experience-overlay { background: linear-gradient(to top, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0.5) 100%); }
+        .experience-overlay h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 0.5rem; }
+        .experience-overlay p { color: var(--gray-light); font-size: 0.9rem; line-height: 1.5; }
+        .reservas { background: var(--black); padding-bottom: 2rem; }
+        .reservas-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+        .reservas-info h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); margin-bottom: 1.2rem; }
+        .reservas-info p { color: var(--gray); margin-bottom: 1.5rem; line-height: 1.7; font-size: 0.95rem; }
+        .reservas-details { margin-bottom: 1.5rem; }
+        .reserva-item { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; color: var(--white); font-size: 0.9rem; }
+        .reserva-item i { color: var(--gold); width: 20px; }
+        .reservas-cta { display: inline-flex; align-items: center; gap: 0.6rem; background: #25D366; color: var(--white); padding: 1rem 1.5rem; text-decoration: none; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; border-radius: 4px; transition: all 0.3s ease; }
+        .reservas-cta:hover { background: #128C7E; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3); }
+        .map-container { width: 100%; height: 350px; border: 1px solid var(--black-lighter); overflow: hidden; border-radius: 4px; }
+        .map-container iframe { width: 100%; height: 100%; border: none; filter: grayscale(100%) invert(92%) contrast(83%); }
+        footer { background: var(--black-light); padding: 3rem 1.5rem 1.5rem; border-top: 1px solid var(--black-lighter); }
+        .footer-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; }
+        .footer-brand .logo-footer { height: 40px; margin-bottom: 1rem; }
+        .footer-brand p { color: var(--gray); font-size: 0.85rem; line-height: 1.7; margin-bottom: 1rem; }
+        .social-links { display: flex; gap: 0.8rem; }
+        .social-links a { width: 36px; height: 36px; border: 1px solid var(--black-lighter); display: flex; align-items: center; justify-content: center; color: var(--gray); transition: all 0.3s ease; border-radius: 4px; font-size: 0.9rem; }
+        .social-links a:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+        .footer-column h4 { font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 2px; color: var(--gold); margin-bottom: 1.2rem; text-transform: uppercase; }
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 0.6rem; }
+        .footer-column a { color: var(--gray); text-decoration: none; font-size: 0.85rem; transition: color 0.3s ease; }
+        .footer-column a:hover { color: var(--gold); }
+        .footer-bottom { max-width: 1400px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--black-lighter); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .footer-bottom p { color: var(--gray); font-size: 0.8rem; }
+        .whatsapp-float { position: fixed; bottom: 1.5rem; right: 1.5rem; width: 55px; height: 55px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.6rem; text-decoration: none; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); z-index: 999; transition: all 0.3s ease; animation: pulse 2s infinite; }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6); }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+        
+        /* TABLET */
+        @media (max-width: 1024px) { 
+            .gallery-grid, .cocktails-grid, .experience-grid { grid-template-columns: repeat(2, 1fr); } 
+            .menu-grid { grid-template-columns: repeat(2, 1fr); } 
+            .footer-content { grid-template-columns: repeat(2, 1fr); } 
+            .reservas-content { grid-template-columns: 1fr; gap: 2rem; }
+        }
+        
+        /* MOBILE */
+        @media (max-width: 768px) { 
+            .navbar { padding: 1rem 1.2rem; } 
+            .logo-nav { height: 22px; }
+            .nav-links, .nav-cta { display: none; } 
+            .mobile-menu-btn { display: block; } 
+            .hero-content { margin-top: 40px; padding: 1.5rem; }
+            .hero-logo { width: 140px; height: 140px; }
+            .hero h1 { font-size: 2rem; letter-spacing: 1px; }
+            .hero-subtitle { letter-spacing: 4px; font-size: 0.8rem; }
+            .hero-text { font-size: 0.9rem; }
+            .hero-cta { padding: 0.9rem 1.5rem; font-size: 0.75rem; }
+            section { padding: 3rem 1.2rem; } 
+            .gallery-grid, .menu-grid, .cocktails-grid, .experience-grid { grid-template-columns: 1fr; gap: 1rem; } 
+            .gallery-item { aspect-ratio: 16/9; }
+            .menu-category { padding: 1.2rem; }
+            .menu-category-img { height: 200px; }
+            .cocktail-img { height: 220px; }
+            .experience-card { height: 280px; }
+            .experience-overlay h3 { font-size: 1.3rem; }
+            .experience-overlay p { font-size: 0.85rem; }
+            .reservas-info h3 { font-size: 1.5rem; }
+            .map-container { height: 250px; }
+            .footer-content { grid-template-columns: 1fr; gap: 1.5rem; } 
+            .footer-bottom { flex-direction: column; gap: 0.8rem; text-align: center; } 
+            .whatsapp-float { width: 50px; height: 50px; font-size: 1.4rem; bottom: 1rem; right: 1rem; }
+        }
+        
+        /* SMALL MOBILE */
+        @media (max-width: 480px) {
+            .hero-logo { width: 120px; height: 120px; border-width: 2px; }
+            .hero h1 { font-size: 1.7rem; }
+            .hero-subtitle { font-size: 0.75rem; letter-spacing: 3px; }
+            .section-title { font-size: 1.5rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .cocktails-grid { grid-template-columns: 1fr; }
+            .experience-grid { grid-template-columns: 1fr; }
+        }
+        
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <img src="https://imgur.com/ydtedwk.jpg" alt="TINTA" class="logo-nav">
+            <ul class="nav-links">
+                <li><a href="#el-lugar">El Lugar</a></li>
+                <li><a href="#gastronomia">Gastronomía</a></li>
+                <li><a href="#cocteleria">Coctelería</a></li>
+                <li><a href="#experiencia">Experiencia</a></li>
+                <li><a href="#reservas">Reservas</a></li>
+            </ul>
+            <a href="https://wa.me/5491158214406?text=Hola%20TINTA%2C%20quiero%20hacer%20una%20reserva" class="nav-cta" target="_blank">Reservar</a>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-logo">
+                <img src="https://imgur.com/Pq24Wrm.jpg" alt="TINTA Logo">
+            </div>
+            <p class="hero-subtitle">Restaurante & Bar</p>
+            <h1>La noche se <span>prende igual</span></h1>
+            <p class="hero-text">Martes a Domingos desde las 20:00 hs<br>José Antonio Cabrera 5621, Palermo</p>
+            <a href="https://wa.me/5491158214406?text=Hola%20TINTA%2C%20quiero%20hacer%20una%20reserva" class="hero-cta" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                Reservar por WhatsApp
+            </a>
+        </div>
+        <a href="#el-lugar" class="scroll-indicator"><i class="fas fa-chevron-down"></i></a>
+    </section>
+
+    <section class="el-lugar" id="el-lugar">
+        <div class="section-header fade-in">
+            <span class="section-label">Conocenos</span>
+            <h2 class="section-title">El Lugar</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://imgur.com/zPqfMOQ.jpg" alt="Interior TINTA">
+                <div class="gallery-overlay"><h3 class="gallery-title">Interior</h3></div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://imgur.com/dvbOv0r.jpg" alt="Salón Principal">
+                <div class="gallery-overlay"><h3 class="gallery-title">Salón Principal</h3></div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://imgur.com/cEutN7w.jpg" alt="Terraza TINTA">
+                <div class="gallery-overlay"><h3 class="gallery-title">Terraza</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gastronomia" id="gastronomia">
+        <div class="section-header fade-in">
+            <span class="section-label">Nuestra Carta</span>
+            <h2 class="section-title">Gastronomía</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-category fade-in">
+                <img src="https://imgur.com/TnPkWVH.jpg" alt="Carnes" class="menu-category-img">
+                <h3>Carnes</h3>
+                <p>Cortes seleccionados a la parrilla</p>
+                <div class="menu-items">
+                    <div class="menu-item"><span class="menu-item-name">Ojo de Bife</span><span class="menu-item-price">Consultar</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Bife de Chorizo</span><span class="menu-item-price">Consultar</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Asado de Tira</span><span class="menu-item-price">Consultar</span></div>
+                </div>
+            </div>
+            <div class="menu-category fade-in">
+                <img src="https://imgur.com/90RZBoB.jpg" alt="Sushi" class="menu-category-img">
+                <h3>Sushi & Rolls</h3>
+                <p>Fusión de sabores orientales</p>
+                <div class="menu-items">
+                    <div class="menu-item"><span class="menu-item-name">Sashimi Mix</span><span class="menu-item-price">Consultar</span></div>
+                    <div class="menu-item"><span class="menu-item-name">TINTA Roll</span><span class="menu-item-price">Consultar</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Geishas de Langostino</span><span class="menu-item-price">Consultar</span></div>
+                </div>
+            </div>
+            <div class="menu-category fade-in">
+                <img src="https://imgur.com/nqUH7cu.jpg" alt="Postres" class="menu-category-img">
+                <h3>Postres</h3>
+                <p>El cierre perfecto para tu experiencia</p>
+                <div class="menu-items">
+                    <div class="menu-item"><span class="menu-item-name">Volcán de Chocolate</span><span class="menu-item-price">Consultar</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Crème Brûlée</span><span class="menu-item-price">Consultar</span></div>
+                    <div class="menu-item"><span class="menu-item-name">Cheesecake</span><span class="menu-item-price">Consultar</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cocteleria" id="cocteleria">
+        <div class="section-header fade-in">
+            <span class="section-label">Bebidas</span>
+            <h2 class="section-title">Coctelería</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="cocktails-grid">
+            <div class="cocktail-card fade-in">
+                <img src="https://imgur.com/h8nepXX.jpg" alt="Cocktail 1" class="cocktail-img">
+                <div class="cocktail-content">
+                    <h3>TINTA Sour</h3>
+                    <p>Nuestra versión del clásico con infusión de vino tinto</p>
+                    <span class="cocktail-price">Consultar</span>
+                </div>
+            </div>
+            <div class="cocktail-card fade-in">
+                <img src="https://imgur.com/KVzSK7O.jpg" alt="Cocktail 2" class="cocktail-img">
+                <div class="cocktail-content">
+                    <h3>Old Fashioned</h3>
+                    <p>Bourbon, bitter de angostura y esencia de naranja</p>
+                    <span class="cocktail-price">Consultar</span>
+                </div>
+            </div>
+            <div class="cocktail-card fade-in">
+                <img src="https://imgur.com/EVeNALX.jpg" alt="Cocktail 3" class="cocktail-img">
+                <div class="cocktail-content">
+                    <h3>Pasione</h3>
+                    <p>Vodka, maracuyá, vainilla y prosecco</p>
+                    <span class="cocktail-price">Consultar</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experiencia" id="experiencia">
+        <div class="section-header fade-in">
+            <span class="section-label">Ambientes</span>
+            <h2 class="section-title">Experiencia TINTA</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="experience-grid">
+            <div class="experience-card fade-in">
+                <img src="https://imgur.com/hLwBoEG.jpg" alt="Barra">
+                <div class="experience-overlay">
+                    <h3>Barra</h3>
+                    <p>La barra de planta alta, perfecta para disfrutar de nuestros cocktails de autor.</p>
+                </div>
+            </div>
+            <div class="experience-card fade-in">
+                <img src="https://imgur.com/EGRl31d.jpg" alt="Terraza Planta Alta">
+                <div class="experience-overlay">
+                    <h3>Terraza Planta Alta</h3>
+                    <p>Vistas únicas y atmósfera relajada en nuestro segundo piso.</p>
+                </div>
+            </div>
+            <div class="experience-card fade-in">
+                <img src="https://imgur.com/OfpgDXf.jpg" alt="Living">
+                <div class="experience-overlay">
+                    <h3>Living & Eventos</h3>
+                    <p>Espacio VIP para eventos empresariales y celebraciones privadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reservas" id="reservas">
+        <div class="section-header fade-in">
+            <span class="section-label">Contacto</span>
+            <h2 class="section-title">Reservas</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="reservas-content">
+            <div class="reservas-info fade-in">
+                <h3>Reservá tu mesa</h3>
+                <p>Te esperamos de martes a domingos desde las 20:00 hs. Para grupos mayores a 8 personas o eventos privados, contactanos directamente.</p>
+                <div class="reservas-details">
+                    <div class="reserva-item"><i class="far fa-clock"></i><span>Martes a Domingos: 20:00 - 02:00 hs</span></div>
+                    <div class="reserva-item"><i class="fas fa-map-marker-alt"></i><span>José Antonio Cabrera 5621, Palermo, CABA</span></div>
+                    <div class="reserva-item"><i class="fab fa-whatsapp"></i><span>+54 9 11 5821-4406</span></div>
+                    <div class="reserva-item"><i class="fab fa-instagram"></i><span>@tinta.ba</span></div>
+                </div>
+                <a href="https://wa.me/5491158214406?text=Hola%20TINTA%2C%20quiero%20hacer%20una%20reserva" class="reservas-cta" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    Reservar por WhatsApp
+                </a>
+            </div>
+            <div class="map-container fade-in">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.0168878895148!2d-58.42976418477045!3d-34.58882298046435!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb5f7c0e6c7b5%3A0x7a5e7e7e7e7e7e7e!2sJos%C3%A9%20Antonio%20Cabrera%205621%2C%20C1414%20CABA!5e0!3m2!1ses!2sar!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="https://imgur.com/ydtedwk.jpg" alt="TINTA" class="logo-footer">
+                <p>La noche se prende igual. Desde 2019, el punto de encuentro de Palermo para quienes buscan más que una cena: una experiencia.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/tinta.ba?igsh=eGxtdWk2YWdyYmdw" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#el-lugar">El Lugar</a></li>
+                    <li><a href="#gastronomia">Gastronomía</a></li>
+                    <li><a href="#cocteleria">Coctelería</a></li>
+                    <li><a href="#experiencia">Experiencia</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="https://wa.me/5491158214406?text=Hola%20TINTA%2C%20quiero%20hacer%20una%20reserva" target="_blank">WhatsApp</a></li>
+                    <li><a href="mailto:info@tinta.ba">Email</a></li>
+                    <li><a href="#reservas">Reservas</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Términos y Condiciones</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 TINTA Restaurante & Bar. Todos los derechos reservados.</p>
+            <p>MMXIX</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5491158214406?text=Hola%20TINTA%2C%20quiero%20hacer%20una%20reserva" class="whatsapp-float" target="_blank" title="Reservar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) { navbar.classList.add('scrolled'); } else { navbar.classList.remove('scrolled'); }
+        });
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            });
+        });
+    </script>
+</body>
+</html>
